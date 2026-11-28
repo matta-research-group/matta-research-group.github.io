@@ -1,89 +1,60 @@
-title: Matta Research Group
+# MOSAIC · Matta group website
+# Restart `bundle exec jekyll serve` after editing this file.
+title: MOSAIC
+long_title: Multiscale modelling, simulation and AI for π-conjugated materials design
+description: >-
+  We are a computational materials chemistry group at King's College London. We combine
+  multiscale modelling and AI to design organic materials, from mixed conductors to
+  bioinspired polymers, for applications in biomedical and sustainable electronics.
+url: https://mattaresearch.com
 email: micaela.matta@kcl.ac.uk
-description: >- # this means to ignore newlines until "baseurl:"
-  Description for the site
-baseurl: "" # the subpath of your site, e.g. /blog
-url: "https://mattaresearch.com" # the base hostname & protocol for your site, e.g. http://example.com
-JEKYLL_ENV: "production"
-address_1: "Department of Chemistry"
-address_2: "Kings College London"
-address_3: "Strand, London WC2R 2LS"
-#site_logo: "/assets/images/logo1.png" # Site logo
-github_url: "https://github.com/matta-research-group/"
-facebook_url: 
-instagram_url: 
-youtube_url: 
-linkedin_url: https://www.linkedin.com/in/micaela-matta-a691784a/?locale=en
-bluesky_url: https://bsky.app/profile/micaelamatta.bsky.social
+orcid: 0000-0002-9852-3154
+timezone: Europe/London
 
-# For jekyll-scholar plugin for Bibtex
+# Names printed in bold in the publication list (as they appear there).
+group_authors:
+  - M. Matta
+  - S. Li
+  - T. Stephens-Jones
+  - H.N. Turney
+  - H. Turney
+  - K. Ellis
+  - H. Wang
+  - K. Jaskova
+  - R. Li
+  - N. Xavier
+
+permalink: /blog/:year/:title/
 
 collections:
-  team:
+  people:
     output: false
-  research:
-    output: true
   news:
-    output: true
-    
-
-scholar:
-
-  last_name: Matta
-  first_names: [Micaela, "M"]
-
-  style: apa
-  locale: en
-
-  sort_by: year
-  order: descending
-
-  source: ./_bibliography
-  bibliography: biblio.bib
-  bibliography_template: biblio
-
-  replace_strings: true
-  join_strings: true
-
-  #details_dir: bibliography
-  #details_layout: bibtex.html
-  #details_link: Bibtex
-
-  query: "@*"
-
-
-# Exclude from processing
-exclude:
-  - .sass-cache/
-  - .jekyll-cache/
-  - gemfiles/
-  - Gemfile
-  - Gemfile.lock
-  - node_modules/
-  - vendor/bundle/
-  - vendor/cache/
-  - vendor/gems/
-  - vendor/ruby/
-  - vendor/
-  - assets/foundation/node_modules/
-  - assets/foundation/src/
-  - assets/foundation/.babelrc
-  - assets/foundation/.gitignore
-  - assets/foundation/config.yml
-  - assets/foundation/gulpfile.babel.js
-  - assets/foundation/package.json
-  - assets/foundation/readme.md
-  - assets/foundation/yarn.lock
+    output: false
+  positions:
+    output: false
 
 defaults:
-  - scope:
-      path: ""
-      type: "research"
-    values:
-      layout: "single/research"
-  - scope:
-      path: ""
-      type: "news"
-    values:
-      layout: "single/news"
-  
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "" }
+    values: { layout: page }
+
+plugins:
+  - jekyll-feed
+
+feed:
+  path: blog/feed.xml
+
+include:
+  - _redirects
+
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - netlify.toml
+  - scripts
+  - vendor
+  - .github
+  - .ruby-version

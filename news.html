@@ -1,0 +1,13 @@
+---
+layout: bare
+title: News
+permalink: /news/
+---
+<div class="band"><div class="wrap">
+  <h1>News</h1>
+  <div style="height:32px"></div>
+  <div class="news">
+    {% assign news = site.news | sort: "date" | reverse %}
+    {% for n in news limit: 5 %}{% include news-item.html n=n %}{% endfor %}
+  </div>
+</div></div>

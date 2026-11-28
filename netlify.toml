@@ -1,5 +1,7 @@
-[functions]
-  directory = "functions"
+# Netlify reads this file on every deploy; nothing needs setting in the Netlify dashboard.
+[build]
+  command = "bundle exec jekyll build"
+  publish = "_site"
 
 [build.environment]
-  NODE_VERSION = "24"
+  JEKYLL_ENV = "production"

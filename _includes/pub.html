@@ -1,0 +1,6 @@
+{%- assign p = include.p -%}
+<div class="pub" data-kind="{% if p.type == 'pre' %}pre{% elsif p.pre %}art pre{% else %}art{% endif %}">
+<h3>{{ p.title }}</h3>
+<div class="au">{% for a in p.authors %}{% if site.group_authors contains a %}<b>{{ a }}</b>{% else %}{{ a }}{% endif %}{% unless forloop.last %}, {% endunless %}{% endfor %}</div>
+<div class="jr">{% if p.type == "pre" %}<span class="tag pre">Preprint</span>{% endif %}<i>{{ p.journal }}</i> {{ p.year }}{% if p.vol != "" and p.vol %}, <b>{{ p.vol }}</b>{% if p.iss != "" and p.iss %}({{ p.iss }}){% endif %}{% if p.pages != "" and p.pages %}, {{ p.pages }}{% endif %}{% elsif p.pages != "" and p.pages %}, {{ p.pages }}{% endif %}{% if p.doi %} · <a href="https://doi.org/{{ p.doi }}">doi:{{ p.doi }}</a>{% endif %}{% if p.pre %} · <a href="https://doi.org/{{ p.pre }}">preprint</a>{% endif %}</div>
+</div>

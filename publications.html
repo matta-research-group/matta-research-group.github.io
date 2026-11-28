@@ -1,0 +1,23 @@
+---
+layout: bare
+title: Publications
+permalink: /publications/
+---
+<div class="band"><div class="wrap">
+  <h1>Publications</h1>
+  <p class="intro">Updated weekly from <a href="https://orcid.org/{{ site.orcid }}">ORCID</a>. Group members' names are in bold.</p>
+  <div style="height:24px"></div>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Search titles, authors, journals" aria-label="Search publications">
+    <div class="seg" role="group" aria-label="Filter"><button data-f="all" aria-pressed="true">All</button><button data-f="art" aria-pressed="false">Articles</button><button data-f="pre" aria-pressed="false">Preprints</button></div>
+  </div>
+  <div id="pubs">
+  {%- assign groups = site.data.publications | group_by: "year" -%}
+  {%- for g in groups %}
+    <div class="yr-group"><div class="yr-h">{{ g.name }}</div>
+    {%- for p in g.items %}{% include pub.html p=p %}{% endfor %}
+    </div>
+  {%- endfor %}
+  </div>
+  <p class="empty" id="pubsNone" hidden>No publications match.</p>
+</div></div>

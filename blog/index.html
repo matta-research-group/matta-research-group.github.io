@@ -1,0 +1,13 @@
+---
+layout: bare
+title: Blog
+permalink: /blog/
+---
+<div class="band"><div class="wrap">
+  <h1>Blog</h1>
+  {% for p in site.posts %}
+  <article class="post"{% unless p.image %} style="grid-template-columns:minmax(0,1fr)"{% endunless %}><div style="max-width:70ch"><span class="date">{{ p.date | date: "%-d %b %Y" }}</span><h2><a href="{{ p.url }}" style="color:inherit;text-decoration:none">{{ p.title }}</a></h2>{{ p.excerpt }}<p><a href="{{ p.url }}">Read the post</a></p></div>{% if p.image %}<div><img class="art" src="/assets/img/{{ p.image }}" alt=""></div>{% endif %}</article>
+  {% else %}
+  <p class="empty">No posts yet.</p>
+  {% endfor %}
+</div></div>

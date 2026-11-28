@@ -1,8 +1,7 @@
 ---
+permalink: /teaching/
 title: Teaching
-layout: page/teaching
 description: Teaching
-hero_image: "/assets/images/teaching/teaching-hero-image.jpg"
 ---
 
 ### MRes in interdisciplinary chemistry

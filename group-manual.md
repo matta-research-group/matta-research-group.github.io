@@ -1,6 +1,6 @@
 ---
+permalink: /group-manual/
 title: Group Manual
-layout: page/resources
 
 ---
 

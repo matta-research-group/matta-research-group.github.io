@@ -1,0 +1,3 @@
+{%- assign p = include.p -%}
+{%- if p.type == "pre" %}<span class="tag pre">Preprint</span>{% endif -%}
+{{ p.authors | join: ", " }}. <i>{{ p.journal }}</i> {{ p.year }}, <a href="https://doi.org/{{ p.doi }}">doi.org/{{ p.doi }}</a>

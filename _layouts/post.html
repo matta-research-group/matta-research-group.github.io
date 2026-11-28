@@ -1,6 +1,17 @@
 ---
 layout: default
 ---
-<article>
-  post
-</article>
+{%- assign pub = nil -%}
+{%- if page.doi %}{% assign pub = site.data.publications | where: "doi", page.doi | first %}{% endif -%}
+<div class="band"><div class="wrap">
+  <p class="meta"><a href="/blog/">← All posts</a></p>
+  <article class="post"{% unless page.image %} style="grid-template-columns:minmax(0,1fr)"{% endunless %}>
+    <div class="post-body">
+      <span class="date">{{ page.date | date: "%-d %b %Y" }}{% if page.author %} · {{ page.author }}{% endif %}</span>
+      <h1 style="font-size:clamp(26px,3vw,38px);margin:6px 0 18px">{{ page.title }}</h1>
+      {{ content }}
+      {% if pub %}<p class="meta">{% include pubref.html p=pub %}</p>{% elsif page.doi %}<p class="meta"><a href="https://doi.org/{{ page.doi }}">doi.org/{{ page.doi }}</a></p>{% endif %}
+    </div>
+    {% if page.image %}<div><img class="art" src="/assets/img/{{ page.image }}" alt="{{ page.image_alt | default: 'Graphic for this post' }}"></div>{% endif %}
+  </article>
+</div></div>
