@@ -170,7 +170,7 @@ def main():
     print(f"{len(new)} publications ({len(after - before)} new, {len(before - after)} merged into papers)")
     for p in new:
         if p.get("doi", "").lower() not in before:
-            print("  +", p["year"], p["title"][:90])
+            print("  +", p["year"], p["doi"], p.get("type", "article"), "|", p["journal"], "|", p["title"][:90])
     text = json.dumps(new, ensure_ascii=False, indent=1) + "\n"
     if check:
         print("check only: file not written")
