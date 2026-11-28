@@ -1,35 +1,91 @@
-[![Netlify Status](https://api.netlify.com/api/v1/badges/8c17197c-9282-49f1-a779-d0409b3da2c6/deploy-status)](https://app.netlify.com/sites/flamboyant-darwin-3ada19/deploys)
+# MOSAIC · Matta group website
 
-Jekyll site for Matta Research group.
+Live at **https://mattaresearch.com**. Built with Jekyll (no custom plugins) and published by Netlify:
+every change merged into `main` goes live a minute or two later. You can edit any file straight on
+GitHub (pencil icon, then "Commit changes"); nothing needs touching in Netlify.
 
-# Dev branch
+## What to edit
 
-- Runs at http://localhost:4000
-- To run use:
-  - `bundle install`
-  - `jekyll serve`
+| To change | Edit |
+| --- | --- |
+| People | one file per person in `_people/` |
+| News | one file per item in `_news/` (the News page shows the 5 newest, the home page 3) |
+| Blog | one file per post in `_posts/`, named `YYYY-MM-DD-short-title.md` |
+| Open positions | one file per position in `_positions/` (hidden after its deadline) |
+| Publications | nothing: updated from ORCID every Monday |
+| Join, Contact, Resources, Teaching, Group manual, Code of conduct | `join.md`, `contact.md`, `resources.md`, `teaching.md`, `group-manual.md`, `COC.md` |
+| Menu | `_data/nav.yml` |
+| Funder logos | `_data/funders.yml` (images in `assets/img/`) |
+| Title, summary, names in bold in publications | `_config.yml` |
 
-## Site navigation
+Images go in `assets/img/`. Portraits look best at about 900 × 1100 px (portrait).
 
-Manage site wide navigation from `_data/site_nav.yml`. Every entry represents a menu item with its name and URL it points to. The URL can be a relative link like `/research` or a URL like 'https://example.com'. Make sure to use 'http:// or https://' for web links
+### People (`_people/firstname-lastname.md`)
 
-## Updating baseURL
+```markdown
+---
+name: Kate Ellis
+role: PhD student
+status: current        # current or former
+order: 7               # position on the page
+photo: kate.jpg        # leave out to show initials
+start: 2025            # PhD students: shows "Year 1", "Year 2"... rolling over each 1 October
+lead: Surman Lab       # optional: first supervisor's group, if not ours
+lead_url: https://www.surmanlab.com
+---
+The bio, shown when visitors hover over (or tap) the photo.
+```
 
-- update `url` key in `_config.yml` to the site URL.
+When someone leaves, change `status` to `former` and add `years: 2023–2025` and `now: Company or University`.
+They move to the Former members table.
 
-# Credits
+### News (`_news/2026-08-26-short-title.md`)
 
-## CSS
+```markdown
+---
+date: 2026-08-26
+title: RSMF grant for MDAnalysis
+tag: Grant
+link: https://www.mdanalysis.org/2026/08/26/RSMF-grant/   # optional
+---
+One or two sentences, text only.
+```
 
-- [A Modern CSS Reset](https://piccalil.li/blog/a-modern-css-reset/)
+### Blog post (`_posts/2026-08-10-glass-transition.md`)
 
-## Icons
+```markdown
+---
+title: Finding the glass transition automatically
+doi: 10.26434/chemrxiv.10001947/v3   # optional: adds the citation from the publications list
+image: turney2026.jpg                # optional: picture from assets/img/
+---
+Write the post here. The first paragraph is the teaser on the home and blog pages.
+```
 
-- [Pixel true](https://www.pixeltrue.com/free-packs/minimalistic-illustrations)
-- [Hero icons](https://heroicons.dev)
+### Open position (`_positions/2026-02-postdoc-ai.md`)
 
-## Images
+```markdown
+---
+title: Research Associate in generative AI for catalysis
+type: Postdoc
+deadline: 2026-02-22
+link: https://tinyurl.com/PDRAcatalystAI
+---
+Short description.
+```
 
-- [Big ben by Pixabay](https://www.pexels.com/photo/big-ben-bridge-castle-city-460672/)
-- [By Taylor Vick](https://unsplash.com/photos/M5tzZtFCOfs)
-- [London at dawn by Pixabay](https://www.pexels.com/photo/architecture-bay-boats-bridge-372470/)
+With no open position, the Join page says "No open positions right now".
+
+## Publications
+
+`.github/workflows/publications.yml` runs `scripts/update_publications.py` every Monday. It reads the ORCID
+record (0000-0002-9852-3154), looks each DOI up on Crossref and rewrites `_data/publications.json`. A preprint
+whose paper has come out is folded into the paper as a "preprint" link. To run it now: GitHub, **Actions**,
+"Update publications from ORCID", **Run workflow**. Entries added to the JSON by hand are kept.
+
+## Running it locally (optional)
+
+```sh
+bundle install
+bundle exec jekyll serve      # then open http://localhost:4000
+```

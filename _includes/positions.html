@@ -1,0 +1,9 @@
+{%- assign now = site.time | date: "%Y-%m-%d" -%}
+{%- assign shown = 0 -%}
+<div id="positions">
+{%- assign ps = site.positions | sort: "deadline" -%}
+{%- for p in ps %}{% assign d = p.deadline | date: "%Y-%m-%d" %}{% if d >= now %}{% assign shown = shown | plus: 1 %}
+<div class="pos" data-deadline="{{ d }}"><div style="display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline"><span class="tag">{{ p.type }}</span><span class="date">Deadline {{ p.deadline | date: "%-d %b %Y" }}</span></div><h3 style="font-size:22px;margin:10px 0 10px">{{ p.title }}</h3>{{ p.content }}{% if p.link %}<a class="btn" href="{{ p.link }}">Full description and how to apply</a>{% endif %}</div>
+{%- endif %}{% endfor %}
+<div class="none"{% if shown > 0 %} hidden{% endif %}><svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26" fill="none" stroke="currentColor" stroke-width="3"/><path d="M20 33l8 8 16-17" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round"/></svg><div><h3 style="font-size:22px;margin-bottom:6px">No open positions right now</h3><p style="margin:0">We are always happy to hear from people who want to apply for their own funding. Email <a href="mailto:{{ site.email }}">{{ site.email }}</a> with your CV and a few lines on what you'd like to work on.</p></div></div>
+</div>

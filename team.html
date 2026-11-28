@@ -1,0 +1,38 @@
+---
+layout: bare
+title: People
+permalink: /team/
+---
+{%- assign people = site.people | sort: "order" -%}
+{%- assign leader = people | where: "status", "leader" | first -%}
+{%- assign current = people | where: "status", "current" -%}
+{%- assign former = people | where: "status", "former" -%}
+{%- assign yr = site.time | date: "%Y" | plus: 0 -%}{%- assign mo = site.time | date: "%m" | plus: 0 -%}
+{%- if mo < 10 %}{% assign acad = yr | minus: 1 %}{% else %}{% assign acad = yr %}{% endif -%}
+<div class="band"><div class="wrap">
+  <h1>People</h1>
+  <div style="height:32px"></div>
+  {% if leader %}
+  <div class="lead">
+    <img src="/assets/img/{{ leader.photo }}" alt="{{ leader.name }}">
+    <div>
+      <h2>{{ leader.name }}</h2>
+      <p class="person"><span class="role" style="display:block">{{ leader.role }}</span></p>
+      {{ leader.content }}
+      <p class="meta">{{ leader.email }}{% for l in leader.links %} · <a href="{{ l.url }}">{{ l.name }}</a>{% endfor %}</p>
+    </div>
+  </div>
+  {% endif %}
+  <div class="head"><h2>Current members</h2></div>
+  <div class="people">
+  {%- for m in current %}
+    <div class="person"><div class="pic" tabindex="0" aria-label="{{ m.name }}: show bio">{% if m.photo %}<img src="/assets/img/{{ m.photo }}" alt="{{ m.name }}" loading="lazy">{% else %}{% assign ws = m.name | split: " " %}<div class="ph-av" aria-hidden="true">{% for w in ws %}{{ w | slice: 0 }}{% endfor %}</div>{% endif %}<div class="bio">{{ m.content }}</div></div><h3>{{ m.name }}</h3><div class="role">{{ m.role }}{% if m.start %} · <span class="phd-year" data-start="{{ m.start }}">Year {{ acad | minus: m.start | plus: 1 }}</span>{% endif %}{% if m.lead %} · {% if m.lead_url %}<a href="{{ m.lead_url }}" rel="noopener">{{ m.lead }}</a>{% else %}{{ m.lead }}{% endif %}{% endif %}</div></div>
+  {%- endfor %}
+  </div>
+  <div class="head" style="margin-top:56px"><h2>Former members</h2><span class="meta">{{ former.size }} alumni</span></div>
+  <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Role in the group</th><th>Years</th><th>Now</th></tr></thead><tbody>
+  {%- for m in former %}
+    <tr><td><b>{{ m.name }}</b></td><td>{{ m.role }}</td><td class="yr">{{ m.years }}</td><td>{% if m.now and m.now != "" %}<span class="now">{{ m.now }}</span>{% endif %}</td></tr>
+  {%- endfor %}
+  </tbody></table></div>
+</div></div>

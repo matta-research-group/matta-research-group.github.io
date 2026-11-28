@@ -1,0 +1,33 @@
+---
+layout: bare
+title: Home
+---
+<div class="hero">
+  <div class="wrap">
+    <div class="htop">
+      {% include logo.html %}
+      <h1>{{ site.long_title }}<span class="cur" aria-hidden="true"></span></h1>
+      <div class="hsum"><p>{{ site.description }}</p></div>
+    </div>
+    <figure class="ms"><div class="scroll"><div class="ill">{% include illustration.svg %}</div></div></figure>
+  </div>
+</div>
+<div class="band"><div class="wrap grid2">
+  <div>
+    <div class="head"><h2>Latest news</h2><a href="/news/">All news</a></div>
+    <div class="news">
+      {% assign news = site.news | sort: "date" | reverse %}
+      {% for n in news limit: 3 %}{% include news-item.html n=n %}{% endfor %}
+    </div>
+  </div>
+  <div>
+    <div class="head"><h2>From the blog</h2><a href="/blog/">All posts</a></div>
+    {% for p in site.posts limit: 1 %}
+    <article class="ni" style="grid-template-columns:minmax(0,1fr)"><div><span class="date">{{ p.date | date: "%-d %b %Y" }}</span><h3 style="margin:6px 0 6px;font-size:20px">{{ p.title }}</h3>{{ p.excerpt }}<p style="margin-top:8px"><a href="{{ p.url }}">Read the post</a></p></div></article>
+    {% endfor %}
+  </div>
+</div></div>
+<div class="band" style="background:var(--soft)"><div class="wrap">
+  <div class="head"><h2>Funded by</h2></div>
+  <div class="funders">{% for f in site.data.funders %}<img src="/assets/img/{{ f.logo }}" alt="{{ f.name }}">{% endfor %}</div>
+</div></div>

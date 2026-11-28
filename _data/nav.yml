@@ -1,0 +1,15 @@
+# Main menu. Order here is the order on the site.
+- name: Home
+  url: /
+- name: People
+  url: /team/
+- name: Publications
+  url: /publications/
+- name: News
+  url: /news/
+- name: Blog
+  url: /blog/
+- name: Join us
+  url: /join/
+- name: Contact
+  url: /contact/

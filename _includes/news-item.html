@@ -1,0 +1,2 @@
+{%- assign n = include.n -%}
+<article class="ni"><div class="when"><span class="date">{{ n.date | date: "%-d %b %Y" }}</span><span class="tag">{{ n.tag }}</span></div><div><h3>{{ n.title }}</h3>{{ n.content | markdownify }}{% if n.link %}<p><a href="{{ n.link }}">Read more</a></p>{% endif %}</div></article>

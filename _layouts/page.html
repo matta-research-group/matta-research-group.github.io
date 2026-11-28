@@ -1,6 +1,9 @@
 ---
 layout: default
 ---
-<article>
-  page
-</article>
+<div class="band"><div class="wrap">
+  <h1>{{ page.title }}</h1>
+  {% if page.intro %}<p class="intro">{{ page.intro }}</p>{% endif %}
+  <div style="height:28px"></div>
+  <div class="{% unless page.wide %}prose{% endunless %}">{{ content }}</div>
+</div></div>

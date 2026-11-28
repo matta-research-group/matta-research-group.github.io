@@ -1,6 +1,6 @@
 ---
+permalink: /resources/
 title: Resources
-layout: page/resources
 description: Group Resources
 ---
 
@@ -8,8 +8,8 @@ Links and resources for group members (and whoever may find these useful):
 
 #### Group Manual and Code of Conduct
 
-- [Group Manual](group-manual)
-- [Code of Conduct](COC)
+- [Group Manual](/group-manual/)
+- [Code of Conduct](/COC/)
 
 ### HPC resources
 - [CREATE documentation](https://docs.er.kcl.ac.uk)
