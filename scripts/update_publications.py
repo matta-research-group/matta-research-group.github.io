@@ -28,6 +28,16 @@ PREPRINT_SERVERS = {"10.26434": "ChemRxiv", "10.48550": "arXiv", "10.1101": "bio
                     "10.20944": "Preprints", "10.21203": "Research Square", "10.2139": "SSRN"}
 
 
+def base(doi):
+    """DOI without a trailing version: '10.26434/chemrxiv.10001947/v3' -> '10.26434/chemrxiv.10001947'"""
+    return re.sub(r"[./]v\d+$", "", doi.strip().lower())
+
+
+def version(doi):
+    m = re.search(r"[./]v(\d+)$", doi.strip().lower())
+    return int(m.group(1)) if m else 0
+
+
 def get_json(url, accept="application/json"):
     for attempt in range(4):
         try:
@@ -152,9 +162,23 @@ def main():
                 pub.setdefault("pre", pre_doi)
                 if by_doi.get(pre_doi.lower(), {}).get("type") == "pre":
                     by_doi.pop(pre_doi.lower(), None)
-    for p in list(by_doi.values()):
-        if p.get("pre") and by_doi.get(p["pre"].lower(), {}).get("type") == "pre":
-            by_doi.pop(p["pre"].lower())
+    # drop preprints already linked from a paper, and older versions of the same preprint
+    linked = {base(p["pre"]) for p in by_doi.values() if p.get("pre")}
+    newest = {}
+    for k, p in list(by_doi.items()):
+        if p.get("type") != "pre":
+            continue
+        if base(k) in linked or base(p["doi"]) in linked:
+            by_doi.pop(k)
+            continue
+        b = base(p["doi"])
+        if b in newest:
+            other = newest[b]
+            keep, drop = (k, other) if version(p["doi"]) >= version(by_doi[other]["doi"]) else (other, k)
+            by_doi.pop(drop)
+            newest[b] = keep
+        else:
+            newest[b] = k
 
     order = {p["doi"].lower(): i for i, p in enumerate(old) if p.get("doi")}
     new = sorted(by_doi.values(),
