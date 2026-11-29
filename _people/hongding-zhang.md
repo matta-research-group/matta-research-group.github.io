@@ -3,6 +3,6 @@ name: "Hongding Zhang"
 role: "MSci student"
 status: former
 order: 20
-years: ""
-now: ""
+year: 2023
+now: "LSEG"
 ---

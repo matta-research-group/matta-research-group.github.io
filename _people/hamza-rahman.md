@@ -3,6 +3,5 @@ name: "Hamza Rahman"
 role: "MSci student"
 status: former
 order: 18
-years: ""
-now: ""
+year: 2024
 ---
