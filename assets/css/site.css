@@ -108,6 +108,13 @@ th{text-align:left;font-weight:600;font-size:14px;color:var(--mute);border-botto
 td{border-bottom:1px solid var(--line);padding:12px 10px;vertical-align:top}
 td.yr{white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--mute)}
 .now{font-weight:600}
+.alumni{margin-top:4px}
+.al-yr{display:grid;grid-template-columns:96px minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.al-y{font-family:"JetBrains Mono",ui-monospace,Menlo,monospace;font-size:20px;font-weight:600;font-variant-numeric:tabular-nums;line-height:1.4}
+.al-yr ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.al-yr li{font-size:15px;line-height:1.5}
+.al-r{color:var(--mute)}.al-r::before{content:" · "}
+.al-yr .now::before{content:" → ";font-weight:400;color:var(--mute)}
 .empty{color:var(--mute);font-style:italic}
 pre{overflow-x:auto;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;font-size:13.5px;line-height:1.5;margin:0}
 code{font-family:ui-monospace,Menlo,monospace;overflow-wrap:anywhere}
@@ -154,7 +161,7 @@ footer a{color:var(--blue)}
 .status .fn{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .intro{max-width:62ch;color:var(--mute);font-size:17px;margin-top:12px}
 @media(max-width:760px){.htop{grid-template-columns:minmax(0,1fr)}.ms figcaption{display:none}.grid2,.contact,.post,.cols{grid-template-columns:minmax(0,1fr)}.post .art{max-width:320px}}
-@media(max-width:600px){.lead{grid-template-columns:minmax(0,1fr)}.lead img{max-width:220px}.people{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.facts{grid-template-columns:minmax(0,1fr)}.none{grid-template-columns:minmax(0,1fr)}.nav nav a{padding:8px 7px;font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}}
+@media(max-width:600px){.al-yr{grid-template-columns:minmax(0,1fr);gap:6px}.lead{grid-template-columns:minmax(0,1fr)}.lead img{max-width:220px}.people{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px 14px}.facts{grid-template-columns:minmax(0,1fr)}.none{grid-template-columns:minmax(0,1fr)}.nav nav a{padding:8px 7px;font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:2px 0}}
 
 /* site additions */
 .pubs-hidden{display:none!important}

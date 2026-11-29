@@ -36,8 +36,9 @@ lead_url: https://www.surmanlab.com
 The bio, shown when visitors hover over (or tap) the photo.
 ```
 
-When someone leaves, change `status` to `former` and add `years: 2023–2025` and `now: Company or University`.
-They move to the Former members table.
+When someone leaves, change `status` to `former` and add `year: 2025` (the year they left or finished).
+They move to the Former members list, grouped by year. Optionally add `now: Company or University`; leave it out if you don't know.
+Former members without a `year` are listed under "Earlier".
 
 ### News (`_news/2026-08-26-short-title.md`)
 

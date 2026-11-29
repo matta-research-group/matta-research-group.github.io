@@ -3,6 +3,6 @@ name: "Charlie Adams"
 role: "Research Software Engineer"
 status: former
 order: 13
-years: ""
+year: 2026
 now: "Kuano AI"
 ---

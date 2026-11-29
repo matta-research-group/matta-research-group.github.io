@@ -30,9 +30,22 @@ permalink: /team/
   {%- endfor %}
   </div>
   <div class="head" style="margin-top:56px"><h2>Former members</h2><span class="meta">{{ former.size }} alumni</span></div>
-  <div class="scroll"><table class="stack"><thead><tr><th>Name</th><th>Role in the group</th><th>Years</th><th>Now</th></tr></thead><tbody>
-  {%- for m in former %}
-    <tr><td><b>{{ m.name }}</b></td><td>{{ m.role }}</td><td class="yr">{{ m.years }}</td><td>{% if m.now and m.now != "" %}<span class="now">{{ m.now }}</span>{% endif %}</td></tr>
+  {%- assign dated = former | where_exp: "m", "m.year" | sort: "year" | reverse | group_by: "year" -%}
+  {%- assign undated = former | where_exp: "m", "m.year == nil" %}
+  <div class="alumni">
+  {%- for g in dated %}
+    <div class="al-yr"><div class="al-y">{{ g.name }}</div><ul>
+    {%- for m in g.items %}
+      <li><b>{{ m.name }}</b><span class="al-r">{{ m.role }}</span>{% if m.now and m.now != "" %}<span class="now">{{ m.now }}</span>{% endif %}</li>
+    {%- endfor %}
+    </ul></div>
   {%- endfor %}
-  </tbody></table></div>
+  {%- if undated.size > 0 %}
+    <div class="al-yr"><div class="al-y">Earlier</div><ul>
+    {%- for m in undated %}
+      <li><b>{{ m.name }}</b><span class="al-r">{{ m.role }}</span>{% if m.now and m.now != "" %}<span class="now">{{ m.now }}</span>{% endif %}</li>
+    {%- endfor %}
+    </ul></div>
+  {%- endif %}
+  </div>
 </div></div>
