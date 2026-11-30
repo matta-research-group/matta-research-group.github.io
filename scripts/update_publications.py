@@ -196,6 +196,11 @@ def main():
         if p.get("doi", "").lower() not in before:
             print("  +", p["year"], p["doi"], p.get("type", "article"), "|", p["journal"], "|", p["title"][:90])
     text = json.dumps(new, ensure_ascii=False, indent=1) + "\n"
+    if not (after - before or before - after):
+        # Only real additions or preprint merges count. Metadata churn from
+        # Crossref on existing entries is not worth a pull request.
+        print("no new publications: file not written")
+        return
     if check:
         print("check only: file not written")
     elif text != OUT.read_text():

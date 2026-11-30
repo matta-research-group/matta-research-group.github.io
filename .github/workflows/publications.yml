@@ -11,6 +11,8 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
+  issues: write
 
 jobs:
   update:
@@ -23,12 +25,36 @@ jobs:
       - name: Check only (pull requests)
         if: github.event_name == 'pull_request'
         run: python scripts/update_publications.py --check
-      - name: Update and commit
+      - name: Update publications
         if: github.event_name != 'pull_request'
+        run: python scripts/update_publications.py
+      # main is protected, so the update goes on its own branch. The job then tries to
+      # open a pull request. If the repository or organisation does not let Actions
+      # create pull requests, it opens an issue with a one-click link instead.
+      - name: Push branch and open a pull request (or an issue)
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BRANCH: bot/update-publications
+          TITLE: Update publications from ORCID
         run: |
-          python scripts/update_publications.py
-          if git diff --quiet; then echo "No changes"; exit 0; fi
+          if git diff --quiet; then echo "No new publications"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Update publications from ORCID"
-          git push
+          git checkout -B "$BRANCH"
+          git commit -am "$TITLE"
+          git push --force origin "$BRANCH"
+          base="${{ github.event.repository.default_branch }}"
+          if [ -n "$(gh pr list --head "$BRANCH" --state open --json number --jq '.[].number')" ]; then
+            echo "Updated the open pull request"; exit 0
+          fi
+          body="New publications found on ORCID. The update is on the \`$BRANCH\` branch."
+          if gh pr create --base "$base" --head "$BRANCH" --title "$TITLE" --body "$body"; then exit 0; fi
+          echo "Could not open a pull request; opening an issue instead"
+          if [ -n "$(gh issue list --state open --search "\"$TITLE\" in:title" --json number --jq '.[].number')" ]; then
+            echo "An issue is already open"; exit 0
+          fi
+          url="${{ github.server_url }}/${{ github.repository }}/compare/$base...$BRANCH?expand=1"
+          gh issue create --title "$TITLE" --body "$body
+
+          Open the pull request with one click: $url"
