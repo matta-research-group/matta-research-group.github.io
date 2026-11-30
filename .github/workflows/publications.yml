@@ -11,6 +11,7 @@ on:
 
 permissions:
   contents: write
+  pull-requests: write
 
 jobs:
   update:
@@ -23,12 +24,18 @@ jobs:
       - name: Check only (pull requests)
         if: github.event_name == 'pull_request'
         run: python scripts/update_publications.py --check
-      - name: Update and commit
+      - name: Update publications
         if: github.event_name != 'pull_request'
-        run: |
-          python scripts/update_publications.py
-          if git diff --quiet; then echo "No changes"; exit 0; fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-          git commit -am "Update publications from ORCID"
-          git push
+        run: python scripts/update_publications.py
+      # main is protected, so changes go in as a pull request instead of a direct push.
+      # Re-runs update the same branch and pull request rather than opening new ones.
+      - name: Open or update a pull request
+        if: github.event_name != 'pull_request'
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: bot/update-publications
+          delete-branch: true
+          commit-message: Update publications from ORCID
+          title: Update publications from ORCID
+          body: Automatic weekly update of `_data/publications.json` from ORCID and Crossref.
+          add-paths: _data/publications.json
