@@ -1,8 +1,7 @@
-# MOSAIC · Matta group website
+# MOSAIC · Matta Research Group website
 
-Live at **https://mattaresearch.com**. Built with Jekyll (no custom plugins) and published by Netlify:
-every change merged into `main` goes live a minute or two later. You can edit any file straight on
-GitHub (pencil icon, then "Commit changes"); nothing needs touching in Netlify.
+Live at **https://mattaresearch.com**. 
+Built with Jekyll (no custom plugins) and published by Netlify.
 
 ## What to edit
 
@@ -24,14 +23,14 @@ Images go in `assets/img/`. Portraits look best at about 900 × 1100 px (portrai
 
 ```markdown
 ---
-name: Kate Ellis
-role: PhD student
-status: current        # current or former
-order: 7               # position on the page
-photo: kate.jpg        # leave out to show initials
-start: 2025            # PhD students: shows "Year 1", "Year 2"... rolling over each 1 October
-lead: Surman Lab       # optional: first supervisor's group, if not ours
-lead_url: https://www.surmanlab.com
+name:   # First name last name 
+role:   # PhD student, Postdoctoral Researcher, etc.
+status: # current or former
+order:  # position on the page
+photo:  # leave out to show initials
+start:  # PhD students: shows "Year 1", "Year 2"... rolling over each 1 October
+lead:   # optional: first supervisor's group, if not ours
+lead_url: # optional: first supervisor's group website
 ---
 The bio, shown when visitors hover over (or tap) the photo.
 ```
@@ -44,10 +43,10 @@ Former members without a `year` are listed under "Earlier".
 
 ```markdown
 ---
-date: 2026-08-26
-title: RSMF grant for MDAnalysis
-tag: Grant
-link: https://www.mdanalysis.org/2026/08/26/RSMF-grant/   # optional
+date: 
+title: 
+tag: 
+link:  # optional
 ---
 One or two sentences, text only.
 ```
@@ -56,9 +55,9 @@ One or two sentences, text only.
 
 ```markdown
 ---
-title: Finding the glass transition automatically
-doi: 10.26434/chemrxiv.10001947/v3   # optional: adds the citation from the publications list
-image: turney2026.jpg                # optional: picture from assets/img/
+title: 
+doi:         # optional: adds the citation from the publications list
+image:       # optional: picture from assets/img/
 ---
 Write the post here. The first paragraph is the teaser on the home and blog pages.
 ```
@@ -67,14 +66,13 @@ Write the post here. The first paragraph is the teaser on the home and blog page
 
 ```markdown
 ---
-title: Research Associate in generative AI for catalysis
-type: Postdoc
-deadline: 2026-02-22
-link: https://tinyurl.com/PDRAcatalystAI
+title:  
+type: # Postdoc or PhD studentship
+deadline: 
+link: # 
 ---
 Short description.
 ```
-
 With no open position, the Join page says "No open positions right now".
 
 ## Publications
