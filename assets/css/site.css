@@ -81,6 +81,7 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .ni{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:4px 20px;padding:16px 0;border-bottom:1px solid var(--line)}
 .ni h3{font-size:17px;margin:0 0 4px}
 .ni p{margin:0;font-size:15px;color:var(--mute)}
+.ni .nimg{display:block;width:100%;height:auto;max-width:420px;border-radius:8px;margin-top:12px}
 .ni .when{display:flex;flex-direction:column;gap:6px;align-items:flex-start}
 .card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--bg);display:flex;flex-direction:column}
 .card .ph{aspect-ratio:16/10;background:var(--chip);display:grid;place-items:center;overflow:hidden}
@@ -103,9 +104,6 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .person summary{cursor:pointer;color:var(--ink);font-size:14px;min-height:32px;display:flex;align-items:center}
 .lead{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:32px;align-items:start;margin-bottom:48px;padding-bottom:40px;border-bottom:1px solid var(--line)}
 .lead img{border-radius:8px;aspect-ratio:36/44;object-fit:cover;width:100%}
-.groupphoto{margin:0 0 48px;padding-bottom:40px;border-bottom:1px solid var(--line)}
-.groupphoto img{display:block;width:100%;height:auto;max-width:560px;border-radius:8px}
-.groupphoto figcaption{margin-top:10px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th{text-align:left;font-weight:600;font-size:14px;color:var(--mute);border-bottom:1px solid var(--ink);padding:8px 10px}
 td{border-bottom:1px solid var(--line);padding:12px 10px;vertical-align:top}
