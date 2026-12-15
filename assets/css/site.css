@@ -103,6 +103,9 @@ header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px so
 .person summary{cursor:pointer;color:var(--ink);font-size:14px;min-height:32px;display:flex;align-items:center}
 .lead{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:32px;align-items:start;margin-bottom:48px;padding-bottom:40px;border-bottom:1px solid var(--line)}
 .lead img{border-radius:8px;aspect-ratio:36/44;object-fit:cover;width:100%}
+.groupphoto{margin:0 0 48px;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.groupphoto img{display:block;width:100%;height:auto;max-width:560px;border-radius:8px}
+.groupphoto figcaption{margin-top:10px}
 table{border-collapse:collapse;width:100%;font-size:15px}
 th{text-align:left;font-weight:600;font-size:14px;color:var(--mute);border-bottom:1px solid var(--ink);padding:8px 10px}
 td{border-bottom:1px solid var(--line);padding:12px 10px;vertical-align:top}
